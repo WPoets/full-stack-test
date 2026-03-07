@@ -1,4 +1,4 @@
-# DelphianLogic in Action — PHP/MySQL CRUD + Interactive Section
+# Tab Slides in Action — PHP/MySQL CRUD + Interactive Section
 
 ## Project Structure
 
