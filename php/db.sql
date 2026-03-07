@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS slides (
 -- category data
 INSERT INTO categories (name, icon_path, sort_order) VALUES
 ('Learning', 'assets/DL-learning.svg', 1),
-('Technology', 'assets/DL-Technology.jpg', 2),
+('Technology', 'assets/DL-Technology.svg', 2),
 ('Communication', 'assets/DL-communication.svg', 3);
 
 INSERT INTO slides (category_id, tag_label, title, learn_more_url, image_path, sort_order) VALUES
