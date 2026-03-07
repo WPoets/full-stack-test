@@ -1,47 +1,102 @@
-# Full Stack Test
-WPoets Full Stack Developer Test
+# DelphianLogic in Action — PHP/MySQL CRUD + Interactive Section
 
-Hi Full-stacker!
+## Project Structure
 
-Great that you're interested in this exercise! Thanks a lot for making it. The exercise consits of an assignment. It is related to the WPoets working ways. Good luck and we are looking forward to hearing from you soon!
+```
+project/
+├── index.php               ← Public-facing page (the designed section)
+├── php/
+│   ├── config.php          ← DB credentials & helper functions
+│   └── schema.sql          ← Database schema + seed data
+├── api/
+│   ├── categories.php      ← CRUD API for categories (tabs)
+│   └── slides.php          ← CRUD API for slides
+├── admin/
+│   └── index.php           ← Full CRUD admin panel
+└── assets/                 ← Images & SVG icons
+    ├── DL-learning.svg
+    ├── DL-technology.svg
+    ├── DL-communication.svg
+    ├── DL-Technology.jpg
+    ├── ai.jpg
+    ├── cloud.jpg
+    ├── arrow-right.svg
+    ├── plus-01.svg
+    └── minus-01.svg
+```
 
-To complete these assignment you need to fork this repo. When you're done you can push your changes to your own repo (and let us know where to find it ofcourse).
+---
 
-<h2>Task</h2>
-<ul>
-  <li>Create a CRUD functionality using PHP, MySQL.</li>
-	<li>Fetch the data to display the section that matches the given design using HTML5, CSS3, jQuery, Bootstrap.</li>
-</ul>
+## Setup Instructions
 
-<h2>Design</h2>
+### 1. Database
+```sql
+-- Run in MySQL:
+source php/schema.sql;
+```
+Or import `php/schema.sql` via phpMyAdmin.
 
-<h5>In Web view</h5>
-<ul>
-  <li>Column 1 is tabs. Each tab is a seperate slider.</li>
-	<li>Clicking on the tab will change the slider in Column 2.</li>
-	<li>
-		Column 2 is a slider connected with column 3.
-		<ul>
-			<li>Which means when the slide in column 2 changes, the image in column 3 will change with it.</li>
-			<li>Controls are attached to column 2 only.</li>
-		</ul>
-	</li>
-	<li>Image in column 3 is a 1:1 image.</li>
-</ul>
+### 2. Configure DB credentials
+Edit `php/config.php`:
+```php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'your_db_user');
+define('DB_PASS', 'your_db_password');
+define('DB_NAME', 'delphianlogic');
+```
 
-<h5>In Mobile view</h5>
-<ul>
-  <li>Column 1 changes to accordion.</li>
-  <li>Column 2 is a slider with images from column 3 as background images.</li>
-</ul>
+### 3. Deploy
+Place the `project/` folder inside your web server's document root (e.g. `/var/www/html/` or `htdocs/`).
 
-<strong>Note: Please refer to the files directory for design files, relevant icons/images and styleguide.</strong>
+### 4. Access
+- **Public site:** `http://localhost/project/index.php`
+- **Admin panel:** `http://localhost/project/admin/index.php`
 
-<h2>Technical questions</h2>
+---
 
-Please answer the following questions in a markdown file called <code>Answers to technical questions.md</code>
-<ul>
-  <li>How long did you spend on the coding test? What would you add to your solution if you had more time? If you didn't spend much time on the coding test then use this as an opportunity to explain what you would add.</li>
-	<li>How would you track down a performance issue in production? Have you ever had to do this?</li>
-	<li>Please describe yourself using JSON.</li>
-</ul>
+## Features
+
+### Public Frontend (`index.php`)
+- **Desktop (≥768px):**
+  - **Column 1** — Category tabs (Learning / Technology / Communication)
+  - **Column 2** — Slide content panel (tag, title, Learn More link, dot navigation)
+  - **Column 3** — Synchronized 1:1 image that changes with the slider
+  - Auto-advances every 5 seconds
+  - Tabs switch the entire slider and reset image
+
+- **Mobile (<768px):**
+  - Accordion replaces tabs (plus/minus icons)
+  - Slider inside each accordion panel with background images from Column 3
+  - Dot navigation per panel
+
+### Admin Panel (`admin/index.php`)
+- **Categories:** Create, Read, Update, Delete (soft delete)
+- **Slides:** Create, Read, Update, Delete; filter by category
+- Live toast notifications
+- All changes reflect immediately on the public page
+
+### REST API
+| Endpoint | Method | Action |
+|---|---|---|
+| `api/categories.php` | GET | List all active categories |
+| `api/categories.php?id=1` | GET | Get single category |
+| `api/categories.php` | POST | Create category |
+| `api/categories.php?id=1` | PUT | Update category |
+| `api/categories.php?id=1` | DELETE | Soft-delete category |
+| `api/slides.php` | GET | All categories with slides (nested) |
+| `api/slides.php?category_id=1` | GET | Slides for a category |
+| `api/slides.php?id=5` | GET | Single slide |
+| `api/slides.php` | POST | Create slide |
+| `api/slides.php?id=5` | PUT | Update slide |
+| `api/slides.php?id=5` | DELETE | Soft-delete slide |
+
+---
+
+## Style Guide (from Moodboard)
+| Token | Value |
+|---|---|
+| Brand Primary (red) | `#c4351e` |
+| Brand Secondary (navy) | `#11324d` |
+| Brand Fourth (teal) | `#64b4c8` |
+| Font — Headings | Titillium Web |
+| Font — Body | Open Sans |
