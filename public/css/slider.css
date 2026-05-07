@@ -1,0 +1,205 @@
+/* ================= BASE ================= */
+body {
+    background: #173f5f;
+    color: white;
+}
+
+/* ================= LAYOUT ================= */
+.custom-row {
+    height: 642px; /* fixed design height */
+}
+
+.tabs-container,
+.slider-container,
+.image-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= TABS ================= */
+.tabs-container {
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    padding: 10px 0;
+}
+
+#tabs {
+    background: #fff;
+    padding: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+
+    background: #fff;
+    cursor: pointer;
+    border: 1px solid #eee;
+
+    box-shadow: -4px 4px 10px rgba(0,0,0,0.08);
+    transition: all 0.25s ease;
+}
+
+.tab.active {
+    border-left: 4px solid #ffffff;
+    background: #f6fbfc;
+    box-shadow: -6px 2px 18px #adb5bd;
+}
+
+.tab-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* ================= SWIPER ================= */
+.swiper {
+    width: 100%;
+    height: 67vh;
+}
+
+.swiper-wrapper,
+.swiper-slide {
+    height: 100%;
+}
+
+.swiper-slide {
+    background: #64b4c8;
+    background-position: center;
+    padding: 20px;
+    color: #fff;
+}
+
+/* ================= SLIDE DESIGN ================= */
+.slide-bg {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.slide-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(100,180,200,0.85);
+}
+
+.slide-bg * {
+    position: relative;
+    z-index: 1;
+}
+
+.slide-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.slide-tag {
+    background: #538f9f;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.slide-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* ================= IMAGE (UPDATED ✅) ================= */
+.image-box {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    transition: background-image 0.4s ease;
+}
+
+/* optional overlay */
+.image-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.15);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    .custom-row {
+        height: auto;
+    }
+
+    .swiper {
+        height: auto;
+    }
+
+    .acc-item {
+        margin-bottom: 10px;
+    }
+
+    .acc-header {
+        background: #f5f5f5;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer;
+        border-radius: 10px;
+        position: relative;
+    }
+
+    .acc-body {
+        padding-top: 15px;
+        display: none;
+    }
+
+    .acc-header span {
+        color: #000;
+        font-weight: 600;
+    }
+
+    .acc-item.active .acc-header::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #5fa3b5;
+    }
+
+    .acc-body .swiper {
+        height: 250px;
+    }
+}
+
+/* ================= BUTTON ================= */
+.learn-more {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.learn-more img {
+    width: 14px;
+}
