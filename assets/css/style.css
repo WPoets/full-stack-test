@@ -1,0 +1,243 @@
+/**
+ * WPoets Content Slider Stylesheet
+ * Rich Aesthetics & Custom Tokens
+ */
+
+:root {
+    --primary-color: #6366f1; /* Indigo */
+    --primary-hover: #4f46e5;
+    --dark-slate: #0f172a;
+    --light-bg: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-muted: #64748b;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-slate);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Category Tabs (Desktop) */
+.categories-tab-wrapper {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border-color);
+}
+
+.category-tabs-list .category-tab-item {
+    background: none;
+    border: 1px solid transparent;
+    padding: 16px 20px;
+    border-radius: 12px;
+    width: 100%;
+    color: var(--text-muted);
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.category-tabs-list .category-tab-item:hover {
+    color: var(--dark-slate);
+    background-color: #f1f5f9;
+}
+
+.category-tabs-list .category-tab-item.active {
+    background-color: #f8fafc;
+    color: var(--primary-color);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.05);
+}
+
+.cat-tab-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.category-tab-item:hover .cat-tab-icon,
+.category-tab-item.active .cat-tab-icon {
+    transform: scale(1.15);
+}
+
+.active-bar {
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    background-color: var(--primary-color);
+    border-radius: 0 4px 4px 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.category-tab-item.active .active-bar {
+    opacity: 1;
+}
+
+/* Middle Column (Content Slider) */
+.slider-content-container {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border-color);
+    min-height: 380px;
+}
+
+.slide-item-desktop {
+    outline: none;
+    padding: 10px 5px;
+}
+
+.slide-title {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+}
+
+.slide-description {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Slide CTA Buttons */
+.slide-cta-btn {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.slide-cta-btn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+}
+
+/* Custom Arrows */
+.slider-arrow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-arrow-btn:hover {
+    background-color: var(--dark-slate);
+    border-color: var(--dark-slate);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(15, 23, 42, 0.15);
+}
+
+.slider-arrow-btn:hover .arrow-svg {
+    filter: invert(1);
+}
+
+.arrow-svg {
+    width: 18px;
+    height: 18px;
+    transition: filter 0.3s ease;
+}
+
+/* Right Column (Image Panel) */
+.image-panel-container {
+    max-width: 320px;
+}
+
+.square-image-wrapper {
+    overflow: hidden;
+    background-color: #f1f5f9;
+}
+
+.sync-slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.square-image-wrapper:hover .sync-slide-image {
+    transform: scale(1.05);
+}
+
+/* Mobile Accordion View */
+.mobile-category-accordion .accordion-button {
+    background-color: var(--white);
+    color: var(--dark-slate);
+    padding: 18px 24px;
+    border-radius: 12px;
+    box-shadow: none !important;
+}
+
+.mobile-category-accordion .accordion-button:not(.collapsed) {
+    background-color: #f8fafc;
+    color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02) !important;
+}
+
+.cat-accordion-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.slide-item-mobile {
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+}
+
+.mobile-slide-content {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 70%, rgba(0, 0, 0, 0) 100%);
+    width: 100%;
+    padding: 30px 20px 20px 20px !important;
+}
+
+.mobile-slide-content h3 {
+    font-size: 1.4rem;
+}
+
+/* Slick overrides */
+.slick-dots {
+    bottom: -35px;
+}
+
+.slick-dots li button:before {
+    font-size: 8px;
+    color: var(--text-muted);
+    opacity: 0.25;
+}
+
+.slick-dots li.slick-active button:before {
+    opacity: 0.75;
+    color: var(--primary-color);
+}
+
+/* Admin Button decoration */
+.btn-admin {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.btn-admin:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
