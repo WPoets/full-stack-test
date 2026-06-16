@@ -45,3 +45,82 @@ Please answer the following questions in a markdown file called <code>Answers to
 	<li>How would you track down a performance issue in production? Have you ever had to do this?</li>
 	<li>Please describe yourself using JSON.</li>
 </ul>
+
+---
+
+# Solution
+
+A small full-stack module implementing the **DelphianLogic in Action** section
+on top of a PHP + MySQL CRUD API. The data (tabs and their slides) is stored in
+MySQL, served as JSON by a PHP REST API, and rendered with HTML5/CSS3, jQuery
+and Bootstrap 5.
+
+Answers to the technical questions are in [`Answers to technical questions.md`](Answers%20to%20technical%20questions.md).
+
+## What it does
+
+- **Web view (≥ 992px)** — Column 1 is the list of tabs; clicking a tab swaps the
+  Column 2 slider. Each tab is its own slider and remembers its position.
+  Column 2's controls (dots + prev/next) change the slide, and the 1:1 image in
+  Column 3 stays in sync.
+- **Mobile view (< 992px)** — Column 1 becomes an accordion; the open item
+  reveals a slider that uses the Column 3 image as its background.
+- **Admin CRUD** at `/admin/` — create, edit and delete slides with validation.
+
+## Tech & structure
+
+```
+api/                 PHP JSON REST API
+  config.php           DB config (env-overridable)
+  Database.php         PDO connection (prepared statements, exceptions)
+  SlideRepository.php  Data-access layer for tabs & slides
+  index.php            Router + input validation
+admin/index.php      CRUD admin UI
+assets/              css / js / images
+index.php            Public page (the design section)
+sql/schema.sql       Schema + seed data
+Dockerfile, docker-compose.yml
+```
+
+The API uses PDO with **real prepared statements** everywhere, validates input
+server-side (returning `422` with per-field errors), and returns appropriate
+HTTP status codes. Colours and typography follow `files/Moodboard.xlsx`
+(Titillium Web headings, Open Sans body; navy `#11324d`, teal `#64b4c8`,
+red `#c4351e`).
+
+## Run it
+
+### Option A — Docker (one command)
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:8080** (public page) and
+**http://localhost:8080/admin/** (CRUD). The schema and seed data import
+automatically on first start.
+
+### Option B — XAMPP / MAMP
+
+1. Copy this folder into your web root (XAMPP/MAMP `htdocs/`).
+2. Start Apache + MySQL from the XAMPP/MAMP control panel.
+3. Import the database — via phpMyAdmin (import `sql/schema.sql`) or:
+   ```bash
+   mysql -u root -p < sql/schema.sql
+   ```
+4. If your MySQL credentials differ from the defaults (XAMPP `root` / empty,
+   MAMP `root` / `root`), set them in `api/config.php` or via the `DB_USER` /
+   `DB_PASS` environment variables.
+5. Open `http://localhost/full-stack-test/` (adjust to your folder name).
+
+## API reference
+
+| Method | Endpoint                          | Purpose                       |
+|--------|-----------------------------------|-------------------------------|
+| GET    | `api/?resource=content`           | Tabs nested with their slides |
+| GET    | `api/?resource=tabs`              | List tabs                     |
+| GET    | `api/?resource=slides`            | List slides                   |
+| GET    | `api/?resource=slides&id={id}`    | Single slide                  |
+| POST   | `api/?resource=slides`            | Create slide (JSON body)      |
+| PUT    | `api/?resource=slides&id={id}`    | Update slide                  |
+| DELETE | `api/?resource=slides&id={id}`    | Delete slide                  |
