@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+
+# Local overrides
+api/config.local.php
+
+# Docker volumes (data is recreated from sql/schema.sql)
+.docker/

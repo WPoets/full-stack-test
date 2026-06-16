@@ -1,0 +1,42 @@
+# One-command run:  docker compose up --build   ->  http://localhost:8080
+#
+# The schema + seed data in sql/schema.sql is imported automatically the first
+# time the database volume is created.
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: delphianlogic
+      DB_USER: root
+      DB_PASS: secret
+      APP_DEBUG: "1"
+    volumes:
+      # Live-mount source for development (edits reflect without rebuild).
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: delphianlogic
+    ports:
+      - "3307:3306"   # exposed on 3307 to avoid clashing with a local MySQL
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:
